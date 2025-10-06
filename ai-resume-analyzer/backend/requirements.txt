@@ -1,0 +1,7 @@
+spacy
+scikit-learn
+PyPDF2
+nltk
+flask
+fastapi
+uvicorn
