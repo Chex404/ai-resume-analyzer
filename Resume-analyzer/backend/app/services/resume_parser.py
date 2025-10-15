@@ -3,8 +3,11 @@ import os
 import PyPDF2
 import spacy
 import re
+import textstat
+import json
 sys.path.append(os.path.dirname(__file__))
-from constants import SKILLS_DB
+from constants import SKILLS_DB, ACTION_VERBS
+
 
 
 nlp = spacy.load('en_core_web_sm')
@@ -80,17 +83,62 @@ def extract_skills(resume_text: str):
 
     return list(found_skills)
 
+def calculate_scores(resume_text: str):
+    """
+    Calculates vaarious scores for the resume.
+    """
+    # 1. Keyword Score (based on how many skills from our DB are found)
+    found_skills = extract_skills(resume_text)
+
+    # Score is a percentage of skills found from our database
+    keyword_score = (len(found_skills) / len(SKILLS_DB)) * 100
+
+    # 2. Readability Score (using Flesch-Kincaid Grade Level)
+    # Lower is better. A score of ~8-10 is considered good for a wide audience.
+    # We'll normalize it to a 0-100 scale where higher is better.
+    readability_grade = textstat.flesch_kincaid_grade(resume_text)
+    # Let's say a grade of 15 is "0" and a grade of 5 is "100"
+    readability_score = max(0, 100 - ((readability_grade - 5) * 10))
+
+    # 3. Impact Score (based on action verbs)
+    doc = nlp(resume_text.lower())
+    action_verb_count = sum(1 for token in doc if token.text in ACTION_VERBS)
+    # Normalize score based on a target of, say, 15 action verbs for a score of 100
+    impact_score = min(100, (action_verb_count / 15) * 100)
+
+    return {
+        "keyword_score": round(keyword_score),
+        "readability_score": round(readability_score),
+        "impact_score": round(impact_score)
+    }
+
+def analyze_resume(pdf_path: str):
+    """
+    Main function to analyze a resume PDF from its path.
+    """
+
+    text = extract_text_from_pdf(pdf_path)
+    if not text:
+        return None
+    
+    name = extract_name(text)
+    email, phone = extract_contact_info(text)
+    skills = extract_skills(text)
+    scores = calculate_scores(text)
+
+    return {
+        "name": name,
+        "email": email, 
+        "phone": phone,
+        "skills": skills,
+        "scores": scores
+    }
+
+
 if __name__ == '__main__':
     resume_path = "backend/sample_resume.pdf"
 
-    extracted_text = extract_text_from_pdf(resume_path)
-    if extracted_text:
-        name = extract_name(extracted_text)
-        email, phone = extract_contact_info(extracted_text)
-        skills = extract_skills(extracted_text)
-
-        print(f"Name: {name}")
-        print(f"Email: {email}")
-        print(f"Phone: {phone}")
-        print(f"Skills: {skills}")
+    analysis_result = analyze_resume(resume_path)
+    if analysis_result:
+        print(json.dumps(analysis_result, indent = 4))
 
