@@ -73,13 +73,18 @@ def extract_skills(resume_text: str):
     """
 
     found_skills = set()
+    cleaned_text = resume_text.lower()
 
-    # spaCy's doc object is more effecient for this
-    doc = nlp(resume_text.lower())
+    for skill in SKILLS_DB:
+        if skill.lower() in cleaned_text:
+            found_skills.add(skill)
 
-    for token in doc:
-        if token.text in SKILLS_DB:
-            found_skills.add(token.text)
+    # # spaCy's doc object is more effecient for this
+    # doc = nlp(resume_text.lower())
+
+    # for token in doc:
+    #     if token.text in SKILLS_DB:
+    #         found_skills.add(token.text)
 
     return list(found_skills)
 
@@ -102,7 +107,7 @@ def calculate_scores(resume_text: str):
 
     # 3. Impact Score (based on action verbs)
     doc = nlp(resume_text.lower())
-    action_verb_count = sum(1 for token in doc if token.text in ACTION_VERBS)
+    action_verb_count = sum(1 for sent in doc.sents for token in sent if token.pos_ == "VERB" and token.lemma_ in ACTION_VERBS)
     # Normalize score based on a target of, say, 15 action verbs for a score of 100
     impact_score = min(100, (action_verb_count / 15) * 100)
 
