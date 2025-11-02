@@ -56,14 +56,14 @@ SKILLS_DB = [
 ]
 
 ACTION_VERBS = [
-    'achieved', 'advised', 'analyzed', 'architected', 'automated', 'authored',
-    'built', 'catalyzed', 'chaired', 'coached', 'collaborated', 'conceived',
-    'configured', 'created', 'drove', 'decreased', 'designed', 'developed',
-    'deployed', 'directed', 'engineered', 'established', 'executed', 'facilitated',
-    'founded', 'formalized', 'generated', 'guided', 'implemented', 'improved',
-    'increased', 'influenced', 'inspired', 'instituted', 'integrated', 'interviewed',
-    'launched', 'led', 'managed', 'mentored', 'mobilized', 'motivated', 'negotiated',
-    'optimized', 'orchestrated', 'overhauled', 'pioneered', 'quantified', 'recruited',
-    'redesigned', 'reduced', 'retained', 'revamped', 'shaped', 'spearheaded',
-    'streamlined', 'supervised', 'systematized', 'taught', 'trained', 'unified', 'won'
+    'achieve', 'advise', 'analyze', 'architect', 'automate', 'author',
+    'build', 'catalyze', 'chair', 'coach', 'collaborate', 'conceive',
+    'configure', 'create', 'drive', 'decrease', 'design', 'develop',
+    'deploy', 'direct', 'engineer', 'establish', 'execute', 'facilitate',
+    'found', 'formalize', 'generate', 'guide', 'implement', 'improve',
+    'increase', 'influence', 'inspire', 'institute', 'integrate', 'interview',
+    'launch', 'lead', 'manage', 'mentor', 'mobilize', 'motivate', 'negotiate',
+    'optimize', 'orchestrate', 'overhaul', 'pioneer', 'quantify', 'recruit',
+    'redesign', 'reduce', 'retain', 'revamp', 'shape', 'spearhead',
+    'streamline', 'supervise', 'systematize', 'teach', 'train', 'unify', 'win'
 ]
