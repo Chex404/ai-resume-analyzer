@@ -1,35 +1,94 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// In frontend/src/App.jsx
+import React, { useState } from 'react';
+import axios from 'axios';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [analysisResult, setAnalysisResult] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleFileChange = (event) => {
+    setSelectedFile(event.target.files[0]);
+    setAnalysisResult(null); // Reset results on new file select
+    setError(null); // Reset error
+  };
+
+  const handleUpload = async () => {
+    if (!selectedFile) {
+      setError("Please select a file first.");
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    setAnalysisResult(null);
+
+    const formData = new FormData();
+    formData.append('file', selectedFile);
+
+    try {
+      // Make sure your backend is running on http://127.0.0.1:8000
+      const response = await axios.post('http://127.0.0.1:8000/analyze/', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+      setAnalysisResult(response.data);
+    } catch (err) {
+      console.error("Error uploading file:", err);
+      setError("An error occurred during analysis. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="container">
+      <h1>AI Resume Analyzer</h1>
+      
+      <div className="uploader">
+        <input type="file" accept=".pdf" onChange={handleFileChange} />
+        {selectedFile && <p>Selected: {selectedFile.name}</p>}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+      
+      <button onClick={handleUpload} disabled={isLoading}>
+        {isLoading ? 'Analyzing...' : 'Analyze My Resume'}
+      </button>
+
+      {error && <div className="error">{error}</div>}
+      
+      {analysisResult && (
+        <div className="results-container">
+          <h2>Analysis Results</h2>
+
+          <div className="profile-header">
+            <strong>Name:</strong> {analysisResult.name || 'Not Found'}
+            <strong>Email:</strong> {analysisResult.email || 'Not Found'}
+            <strong>Phone:</strong> {analysisResult.phone || 'Not Found'}
+          </div>
+
+          <h3>Scores</h3>
+          <ul>
+            <li><strong>Keyword Score:</strong> {analysisResult.scores.keyword_score}%</li>
+            <li><strong>Impact Score:</strong> {analysisResult.scores.impact_score}%</li>
+            <li><strong>Readability Score:</strong> {analysisResult.scores.readability_score} (Lower is easier)</li>
+          </ul>
+
+          <h3>Found Skills</h3>
+          <ul className="skills-list">
+            {analysisResult.skills.length > 0 ? (
+              analysisResult.skills.map((skill, index) => (
+                <li key={index} className="skill-tag">{skill}</li>
+              ))
+            ) : (
+              <p>No skills from our database were found.</p>
+            )}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
