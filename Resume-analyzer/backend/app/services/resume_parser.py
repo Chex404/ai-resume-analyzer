@@ -8,8 +8,6 @@ import json
 sys.path.append(os.path.dirname(__file__))
 from constants import SKILLS_DB, ACTION_VERBS
 
-
-
 nlp = spacy.load('en_core_web_sm')
 
 def extract_text_from_pdf(pdf_path: str) -> str:
