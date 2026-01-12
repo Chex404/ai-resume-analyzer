@@ -70,10 +70,25 @@ function App() {
 
           <h3>Scores</h3>
           <ul>
-            <li><strong>Keyword Score:</strong> {analysisResult.scores.keyword_score}%</li>
-            <li><strong>Impact Score:</strong> {analysisResult.scores.impact_score}%</li>
-            <li><strong>Readability Score:</strong> {analysisResult.scores.readability_score} (Lower is easier)</li>
+            <li>
+              <strong>Keyword Score:</strong> {analysisResult.scores.keyword.score}%
+            </li>
+
+            <li>
+              <strong>Impact Score:</strong> {analysisResult.scores.impact.score}% 
+              <span style={{ color: "#666" }}>
+                {" "}({analysisResult.scores.impact.action_verbs} action verbs)
+              </span>
+            </li>
+
+            <li>
+              <strong>Readability Score:</strong> {analysisResult.scores.readability.score}
+              <span style={{ color: "#666" }}>
+                {" "} (Grade level: {analysisResult.scores.readability.grade_level})
+              </span>
+            </li>
           </ul>
+
 
           <h3>Found Skills</h3>
           <ul className="skills-list">

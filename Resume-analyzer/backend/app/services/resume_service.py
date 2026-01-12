@@ -56,7 +56,7 @@ def analyze_resume(pdf_path: str):
     name = extract_name(raw_text)
     email, phone = extract_contact_info(raw_text)
     skills = extract_skills(text)
-    scores = calculate_scores(text)
+    scores = calculate_scores(clean_text = text, raw_text = raw_text)
 
     return {
         "name": name,
