@@ -7,6 +7,7 @@ function App() {
   const [analysisResult, setAnalysisResult] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [jobDescription, setJobDescription] = useState("");
 
   const handleFileChange = (event) => {
     setSelectedFile(event.target.files[0]);
@@ -26,6 +27,7 @@ function App() {
 
     const formData = new FormData();
     formData.append('file', selectedFile);
+    formData.append('job_description', jobDescription);
 
     try {
       // Make sure your backend is running on http://127.0.0.1:8000
@@ -51,6 +53,16 @@ function App() {
         <input type="file" accept=".pdf" onChange={handleFileChange} />
         {selectedFile && <p>Selected: {selectedFile.name}</p>}
       </div>
+
+      <div className="jd-input">
+        <textarea
+          placeholder="Paste job description here (optional)"
+          value={jobDescription}
+          onChange={(e) => setJobDescription(e.target.value)}
+          rows={6}
+        />
+      </div>
+
       
       <button onClick={handleUpload} disabled={isLoading}>
         {isLoading ? 'Analyzing...' : 'Analyze My Resume'}
@@ -88,6 +100,28 @@ function App() {
               </span>
             </li>
           </ul>
+
+          {analysisResult.jd_match && (
+            <>
+              <h3>Job Description Match</h3>
+              <p><strong>Match Score:</strong> {analysisResult.jd_match.match_score}%</p>
+
+              <h4>Matched Skills</h4>
+              <ul className="skills-list">
+                {analysisResult.jd_match.matched_skills.map((skill, idx) => (
+                  <li key={idx} className="skill-tag">{skill}</li>
+                ))}
+              </ul>
+
+              <h4>Missing Skills</h4>
+              <ul className="skills-list">
+                {analysisResult.jd_match.missing_skills.map((skill, idx) => (
+                  <li key={idx} className="skill-tag missing">{skill}</li>
+                ))}
+              </ul>
+            </>
+          )}
+
 
 
           <h3>Found Skills</h3>

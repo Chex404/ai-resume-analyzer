@@ -9,6 +9,8 @@ from app.parser.pdf_extractor import extract_text_from_pdf
 from app.scoring.scorer import calculate_scores
 from app.preprocessing.text_cleaner import clean_text
 from app.preprocessing.skill_extractor import extract_skills
+from app.scoring.jd_matcher import match_resume_to_jd
+
 
 nlp = spacy.load('en_core_web_sm')
 
@@ -43,7 +45,7 @@ def extract_contact_info(resume_text: str):
     return email_text, phone_text
 
 
-def analyze_resume(pdf_path: str):
+def analyze_resume(pdf_path: str, job_description: str |  None = None):
     """
     Main function to analyze a resume PDF from its path.
     """
@@ -53,17 +55,23 @@ def analyze_resume(pdf_path: str):
     if not text:
         return None
     
+    jd_match = None
+    if job_description:
+        jd_match = match_resume_to_jd(raw_text, job_description)
+
+    
     name = extract_name(raw_text)
     email, phone = extract_contact_info(raw_text)
     skills = extract_skills(text)
-    scores = calculate_scores(clean_text = text, raw_text = raw_text)
+    scores = calculate_scores(clean_text=text, raw_text=raw_text)
 
     return {
         "name": name,
         "email": email, 
         "phone": phone,
         "skills": skills,
-        "scores": scores
+        "scores": scores,
+        "jd_match": jd_match
     }
 
 

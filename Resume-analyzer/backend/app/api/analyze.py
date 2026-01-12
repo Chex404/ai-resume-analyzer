@@ -1,13 +1,16 @@
 import tempfile
 import os
-from fastapi import APIRouter, UploadFile, File, HTTPException
+from fastapi import APIRouter, UploadFile, File, HTTPException, Form
 
 from app.services.resume_service import analyze_resume
 
 router = APIRouter()
 
 @router.post("/analyze/")
-async def analyze_resume_endpoint(file: UploadFile = File(...)):
+async def analyze_resume_endpoint(
+    file: UploadFile = File(...),
+    job_description: str = Form(None)
+    ):
     """
     Recieves a resume PDF, analyses it, and returns the structured data.
     """
@@ -21,7 +24,7 @@ async def analyze_resume_endpoint(file: UploadFile = File(...)):
             tmp.write(content)
             tmp_path = tmp.name
 
-        analysis_result = analyze_resume(tmp_path)
+        analysis_result = analyze_resume(tmp_path, job_description)
 
         if analysis_result is None:
             raise HTTPException(status_code=400, detail="Could not process the provided PDF.")
