@@ -1,5 +1,5 @@
 import pytest
-from ..backend.app.services.resume_parser import extract_skills, extract_contact_info
+from ..backend.app.services.resume_service import extract_skills, extract_contact_info
 
 def test_extract_skills_multiphase():
     sample_text = "I am skilled in python programming and project management."

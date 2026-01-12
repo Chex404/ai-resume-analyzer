@@ -2,7 +2,7 @@ import tempfile
 import os
 from fastapi import APIRouter, UploadFile, File, HTTPException
 
-from app.services.resume_parser import analyze_resume
+from app.services.resume_service import analyze_resume
 
 router = APIRouter()
 
