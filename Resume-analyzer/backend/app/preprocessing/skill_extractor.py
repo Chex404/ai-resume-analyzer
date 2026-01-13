@@ -1,22 +1,30 @@
 from app.services.constants import SKILLS_DB
+import re
 
-def extract_skills(resume_text: str):
+def extract_skills(text: str, skill_set=None):
     """
-    Extract skills from the resume text based on a predefined list.
+    Extract skills from text using a provided skill set.
+    Defaults to global SKILLS_DB.
     """
+
+    if not text:
+        return []
+
+    skill_set = skill_set or SKILLS_DB
+    text = text.lower()
 
     found_skills = set()
-    cleaned_text = resume_text.lower()
 
-    for skill in SKILLS_DB:
-        if skill.lower() in cleaned_text:
-            found_skills.add(skill)
+    for skill in skill_set:
+        skill_lower = skill.lower()
 
-    # # spaCy's doc object is more effecient for this
-    # doc = nlp(resume_text.lower())
-
-    # for token in doc:
-    #     if token.text in SKILLS_DB:
-    #         found_skills.add(token.text)
+        # word-boundary match for short skills like "r", "c"
+        if len(skill_lower) <= 2:
+            pattern = rf"\b{re.escape(skill_lower)}\b"
+            if re.search(pattern, text):
+                found_skills.add(skill)
+        else:
+            if skill_lower in text:
+                found_skills.add(skill)
 
     return list(found_skills)

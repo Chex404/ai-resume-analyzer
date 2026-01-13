@@ -4,13 +4,12 @@ import spacy
 import re
 import json
 sys.path.append(os.path.dirname(__file__))
-from constants import SKILLS_DB
 from app.parser.pdf_extractor import extract_text_from_pdf
 from app.scoring.scorer import calculate_scores
 from app.preprocessing.text_cleaner import clean_text
 from app.preprocessing.skill_extractor import extract_skills
 from app.scoring.jd_matcher import match_resume_to_jd
-
+from constants import SKILLS_DB
 
 nlp = spacy.load('en_core_web_sm')
 
@@ -56,14 +55,21 @@ def analyze_resume(pdf_path: str, job_description: str |  None = None):
         return None
     
     jd_match = None
-    if job_description:
-        jd_match = match_resume_to_jd(raw_text, job_description)
+    jd_skills = None
 
-    
+    if job_description and job_description.strip():
+        jd_match = match_resume_to_jd(raw_text, job_description)
+        jd_skills = jd_match["matched_skills"] + jd_match["missing_skills"]
+
+   
+    # if job_description and job_description.strip():
+    #     clean_jd = clean_text(job_description)
+    #     jd_skills = extract_skills(clean_jd) if clean_jd else None
+
     name = extract_name(raw_text)
     email, phone = extract_contact_info(raw_text)
     skills = extract_skills(text)
-    scores = calculate_scores(clean_text=text, raw_text=raw_text)
+    scores = calculate_scores(clean_text=text, raw_text=raw_text, jd_skills=jd_skills)
 
     return {
         "name": name,

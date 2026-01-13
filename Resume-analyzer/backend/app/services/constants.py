@@ -1,59 +1,114 @@
-
 SKILLS_DB = [
-    # --- TECHNICAL SKILLS ---
-    # Programming Languages
-    'python', 'java', 'c++', 'c#', 'javascript', 'typescript', 'go', 'golang', 'rust', 'php', 'ruby', 'swift', 'kotlin', 'scala', 'perl', 'r', 'matlab', 'lua', 'dart', 'assembly',
-    # Frontend Development
-    'html', 'css', 'sass', 'less', 'react', 'angular', 'vue', 'svelte', 'jquery', 'bootstrap', 'tailwind css', 'webpack', 'vite', 'babel', 'redux', 'next.js', 'gatsby', 'ajax',
-    # Backend Development
-    'node.js', 'nodejs', 'express.js', 'django', 'flask', 'fastapi', 'ruby on rails', 'spring boot', 'laravel', '.net', 'asp.net', 'phoenix', 'elixir',
-    # Databases & Data Warehousing
-    'sql', 'mysql', 'postgresql', 'sqlite', 'mongodb', 'redis', 'cassandra', 'mariadb', 'oracle', 'microsoft sql server', 'nosql', 'firebase', 'dynamodb', 'elasticsearch', 'snowflake', 'bigquery',
-    # Cloud & DevOps
-    'aws', 'azure', 'google cloud', 'gcp', 'docker', 'kubernetes', 'k8s', 'jenkins', 'git', 'github', 'gitlab', 'bitbucket', 'ansible', 'terraform', 'puppet', 'chef', 'ci/cd', 'circleci', 'travis ci', 'nginx', 'apache', 'serverless', 'lambda', 'heroku', 'digitalocean',
-    # Data Science & Machine Learning
-    'pandas', 'numpy', 'scipy', 'scikit-learn', 'tensorflow', 'keras', 'pytorch', 'matplotlib', 'seaborn', 'jupyter', 'apache spark', 'hadoop', 'power bi', 'tableau', 'sas', 'spss', 'd3.js', 'natural language processing', 'nlp', 'computer vision',
-    # Mobile Development
-    'android', 'ios', 'react native', 'flutter', 'xamarin', 'swiftui', 'jetpack compose',
-    # Cybersecurity
-    'penetration testing', 'wireshark', 'metasploit', 'burp suite', 'nmap', 'encryption', 'firewalls', 'siem', 'iam', 'network security', 'information security',
-    # Software Practices
-    'agile', 'scrum', 'kanban', 'rest', 'graphql', 'soap', 'microservices', 'api', 'object-oriented programming', 'oop', 'functional programming',
+    # PROGRAMMING LANGUAGES
+    "python", "java", "c++", "c#", "javascript", "typescript",
+    "go", "golang", "rust", "php", "ruby", "swift", "kotlin",
+    "scala", "perl", "r", "matlab", "dart", "lua",
 
-    # --- BUSINESS & PROFESSIONAL SKILLS ---
-    # Business & Management
-    'project management', 'product management', 'business analysis', 'business development', 'operations management', 'supply chain', 'logistics', 'strategic planning', 'stakeholder management', 'risk management', 'quality assurance', 'pmp', 'six sigma', 'lean',
-    # Finance & Accounting
-    'financial analysis', 'accounting', 'bookkeeping', 'auditing', 'compliance', 'financial modeling', 'budgeting', 'forecasting', 'quickbooks', 'sap', 'gaap', 'ifrs', 'excel',
-    # Marketing & Sales
-    'digital marketing', 'seo', 'sem', 'content marketing', 'social media marketing', 'email marketing', 'crm', 'salesforce', 'hubspot', 'google analytics', 'google ads', 'brand management', 'market research', 'sales strategy', 'lead generation', 'copywriting',
-    # Human Resources
-    'human resources', 'recruiting', 'talent acquisition', 'employee relations', 'onboarding', 'performance management', 'ats', 'applicant tracking system',
+    # FRONTEND
+    "html", "css", "sass", "less",
+    "react", "angular", "vue", "svelte",
+    "redux", "next.js", "gatsby",
+    "bootstrap", "tailwind css",
+    "webpack", "vite", "babel",
 
-    # --- CREATIVE & DESIGN SKILLS ---
-    # Design
-    'graphic design', 'ui/ux design', 'user interface', 'user experience', 'adobe creative suite', 'photoshop', 'illustrator', 'indesign', 'premiere pro', 'after effects', 'figma', 'sketch', 'user research', 'wireframing', 'prototyping', 'typography',
-    # Content & Writing
-    'content creation', 'technical writing', 'editing', 'proofreading', 'journalism', 'grant writing', 'blogging',
+    # BACKEND & APIS
+    "node.js", "express", "django", "flask", "fastapi",
+    "spring boot", "laravel", ".net", "asp.net",
+    "rest", "rest api", "graphql", "soap",
+    "microservices", "api",
 
-    # --- HEALTHCARE & SCIENCE ---
-    # Healthcare
-    'patient care', 'electronic health records', 'ehr', 'emr', 'hipaa', 'medical terminology', 'pharmacology', 'nursing', 'clinical research', 'phlebotomy', 'radiology', 'dentistry',
-    # Science & Research
-    'laboratory techniques', 'data collection', 'data analysis', 'statistical analysis', 'biology', 'chemistry', 'physics', 'genetics', 'scientific writing', 'research',
+    # DATABASES
+    "sql", "mysql", "postgresql", "sqlite",
+    "mongodb", "redis", "cassandra",
+    "oracle", "nosql",
 
-    # --- OTHER CAREER FIELDS ---
-    # Legal
-    'legal research', 'litigation', 'contract law', 'corporate law', 'compliance', 'lexisnexis', 'westlaw', 'paralegal',
-    # Education
-    'curriculum development', 'pedagogy', 'classroom management', 'learning management system', 'lms', 'canvas', 'blackboard', 'e-learning', 'teaching', 'mentoring',
-    # Skilled Trades
-    'hvac', 'electrical wiring', 'plumbing', 'welding', 'carpentry', 'construction', 'automotive repair', 'blueprint reading', 'osha',
-    # Hospitality
-    'customer service', 'event planning', 'hospitality management', 'food safety', 'catering', 'front desk operations',
-    # Core Competencies (Soft Skills)
-    'communication', 'leadership', 'teamwork', 'problem-solving', 'critical thinking', 'time management', 'adaptability', 'creativity', 'emotional intelligence', 'negotiation', 'collaboration', 'interpersonal skills', 'public speaking', 'presentation skills'
+    # CLOUD & DEVOPS
+    "aws", "azure", "google cloud", "gcp",
+    "docker", "kubernetes", "k8s",
+    "jenkins", "ci/cd",
+    "git", "github", "gitlab",
+    "nginx", "apache",
+    "terraform", "ansible",
+
+    # DATA / ML
+    "pandas", "numpy", "scikit-learn",
+    "tensorflow", "keras", "pytorch",
+    "machine learning", "deep learning",
+    "nlp", "computer vision",
+    "data analysis", "data science",
+    "jupyter", "matplotlib", "seaborn",
+
+    # MOBILE
+    "android", "ios",
+    "react native", "flutter",
+    "swiftui",
+
+    # SOFTWARE PRACTICES
+    "agile", "scrum", "kanban",
+    "object oriented programming", "oop",
+    "functional programming",
+    "design patterns",
+    "testing", "unit testing",
+
+    # BUSINESS / OPERATIONS
+    "project management",
+    "business analysis",
+    "operations management",
+    "supply chain",
+    "logistics",
+    "inventory management",
+    "process optimization",
+
+    # DESIGN
+    "ui/ux", "figma",
+    "wireframing", "prototyping",
+    "user research",
+
+    # SECURITY
+    "cybersecurity",
+    "network security",
+    "authentication",
+    "authorization",
+
+    # SOFT SKILLS (LIMITED)
+    "communication",
+    "leadership",
+    "problem solving",
+    "teamwork",
+    "critical thinking"
 ]
+
+DOMAIN_SKILLS = {
+    "software": {
+        "python", "java", "c++", "javascript", "typescript", "react", "node.js",
+        "fastapi", "django", "flask", "sql", "docker", "git", "rest", "api",
+        "microservices", "kubernetes", "aws", "azure"
+    },
+
+    "data": {
+        "python", "pandas", "numpy", "scikit-learn", "tensorflow",
+        "pytorch", "nlp", "machine learning", "data analysis"
+    },
+
+    "logistics": {
+        "supply chain", "logistics", "warehouse", "inventory",
+        "lean", "kanban", "operations", "procurement"
+    },
+
+    "business": {
+        "project management", "business analysis", "stakeholder management",
+        "strategic planning", "risk management"
+    },
+
+    "design": {
+        "ui/ux", "figma", "wireframing", "prototyping", "graphic design"
+    },
+
+    "healthcare": {
+        "patient care", "ehr", "hipaa", "clinical research", "nursing"
+    }
+}
+
 
 ACTION_VERBS = [
     'achieve', 'advise', 'analyze', 'architect', 'automate', 'author',

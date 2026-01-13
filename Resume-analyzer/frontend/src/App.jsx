@@ -28,9 +28,8 @@ function App() {
     const formData = new FormData();
     formData.append('file', selectedFile);
     formData.append('job_description', jobDescription);
-
+    
     try {
-      // Make sure your backend is running on http://127.0.0.1:8000
       const response = await axios.post('http://127.0.0.1:8000/analyze/', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
@@ -48,7 +47,7 @@ function App() {
   return (
     <div className="container">
       <h1>AI Resume Analyzer</h1>
-      
+
       <div className="uploader">
         <input type="file" accept=".pdf" onChange={handleFileChange} />
         {selectedFile && <p>Selected: {selectedFile.name}</p>}
@@ -63,13 +62,13 @@ function App() {
         />
       </div>
 
-      
+
       <button onClick={handleUpload} disabled={isLoading}>
         {isLoading ? 'Analyzing...' : 'Analyze My Resume'}
       </button>
 
       {error && <div className="error">{error}</div>}
-      
+
       {analysisResult && (
         <div className="results-container">
           <h2>Analysis Results</h2>
@@ -83,11 +82,21 @@ function App() {
           <h3>Scores</h3>
           <ul>
             <li>
-              <strong>Keyword Score:</strong> {analysisResult.scores.keyword.score}%
+              <strong>Skill Coverage:</strong>{" "}
+              {analysisResult.scores.keyword.score}%
+              <span style={{ color: "#666" }}>
+                {" "}
+                (
+                {analysisResult.scores.keyword.mode === "jd"
+                  ? "based on job description"
+                  : `based on ${analysisResult.scores.keyword.domain} domain (inferred)`}
+                )
+              </span>
             </li>
 
+
             <li>
-              <strong>Impact Score:</strong> {analysisResult.scores.impact.score}% 
+              <strong>Impact Score:</strong> {analysisResult.scores.impact.score}%
               <span style={{ color: "#666" }}>
                 {" "}({analysisResult.scores.impact.action_verbs} action verbs)
               </span>
@@ -103,9 +112,6 @@ function App() {
 
           {analysisResult.jd_match && (
             <>
-              <h3>Job Description Match</h3>
-              <p><strong>Match Score:</strong> {analysisResult.jd_match.match_score}%</p>
-
               <h4>Matched Skills</h4>
               <ul className="skills-list">
                 {analysisResult.jd_match.matched_skills.map((skill, idx) => (

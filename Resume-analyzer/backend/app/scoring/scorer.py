@@ -1,12 +1,13 @@
 import spacy
 import textstat
 
-from app.services.constants import SKILLS_DB, ACTION_VERBS
+from app.services.constants import SKILLS_DB, DOMAIN_SKILLS, ACTION_VERBS
+from app.scoring.domain_classifier import infer_domain
 from app.preprocessing.skill_extractor import extract_skills
 
 nlp = spacy.load('en_core_web_sm')
 
-def calculate_scores(clean_text: str, raw_text: str):
+def calculate_scores(clean_text: str, raw_text: str, jd_skills: list[str] | None = None):
     """
     Calculates vaarious scores for the resume.
     """
@@ -14,7 +15,32 @@ def calculate_scores(clean_text: str, raw_text: str):
     found_skills = extract_skills(clean_text)
 
     # Score is a percentage of skills found from our database
-    keyword_score = (len(found_skills) / len(SKILLS_DB)) * 100
+    # JD-aware keyword scoring
+    if jd_skills:
+        matched = set(found_skills) & set(jd_skills)
+        keyword_score = (len(matched) / max(len(jd_skills), 1)) * 100
+
+        keyword_data = {
+            "score": round(keyword_score),
+            "mode": "jd",
+            "matched_skills": list(matched),
+            "missing_skills": list(set(jd_skills) - matched)
+        }
+
+    else:
+        domain = infer_domain(found_skills)
+        domain_skills = DOMAIN_SKILLS.get(domain, set())
+
+        matched = set(found_skills) & domain_skills
+        keyword_score = (len(matched) / max(len(domain_skills), 1)) * 100
+
+        keyword_data = {
+            "score": round(keyword_score),
+            "mode": "domain",
+            "domain": domain,
+            "matched_skills": list(matched),
+            "total_domain_skills": len(domain_skills)
+        }
 
     # 2. Readability Score (using Flesch-Kincaid Grade Level)
     # Lower is better. A score of ~8-10 is considered good for a wide audience.
@@ -30,17 +56,14 @@ def calculate_scores(clean_text: str, raw_text: str):
     impact_score = min(100, (action_verb_count / 15) * 100)
 
     return {
-        "keyword": {
-            "score": round(keyword_score),
-            "found_skills": found_skills
+        "keyword": keyword_data,
+        "impact": {
+            "score": impact_score,
+            "action_verbs": action_verb_count
         },
         "readability": {
-            "score": round(readability_score),
-            "grade_level": readability_grade
-        },
-        "impact": {
-            "score": round(impact_score),
-            "action_verbs": action_verb_count
+            "score": readability_score,
+            "grade_level": round(readability_grade, 2)
         }
     }
 
