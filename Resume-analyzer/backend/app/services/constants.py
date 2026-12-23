@@ -60,7 +60,7 @@ SKILLS_DB = [
     "process optimization",
 
     # DESIGN
-    "ui/ux", "figma",
+    "ui/ux", "figma", "graphic design",
     "wireframing", "prototyping",
     "user research",
 
@@ -70,6 +70,19 @@ SKILLS_DB = [
     "authentication",
     "authorization",
 
+    "risk management",
+    "stakeholder management",
+    "strategic planning",
+    "warehouse",
+    "inventory",
+    "procurement",
+    "operations",
+    "lean",
+
+    # HEALTHCARE
+    "patient care", "ehr", "hipaa",
+    "clinical research", "nursing",
+
     # SOFT SKILLS (LIMITED)
     "communication",
     "leadership",
@@ -77,6 +90,28 @@ SKILLS_DB = [
     "teamwork",
     "critical thinking"
 ]
+
+# Other common spellings of a skill in SKILLS_DB.
+# Hyphens and spaces are already treated as equal, so they need no entry here.
+SKILL_VARIANTS = {
+    "node.js": ["nodejs"],
+    "next.js": ["nextjs"],
+    "scikit-learn": ["sklearn"],
+    "ui/ux": ["ux/ui"],
+}
+
+# Skills that are also everyday words. Only these exact spellings count.
+CASE_SENSITIVE_SKILLS = {
+    "go": ["Go", "GO"],
+    "r": ["R"],
+    "rest": ["REST", "RESTful"],
+    "less": ["LESS"],
+    "express": ["Express", "Express.js", "ExpressJS"],
+    "swift": ["Swift"],
+    "rust": ["Rust"],
+    "soap": ["SOAP"],
+    "lean": ["Lean", "LEAN"],
+}
 
 DOMAIN_SKILLS = {
     "software": {

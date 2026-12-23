@@ -135,6 +135,15 @@ Frontend runs at: http://localhost:5173
 
 ---
 
+### Tests
+
+```bash
+pip install pytest httpx   # with the backend virtual environment active
+python -m pytest tests     # from the Resume-analyzer folder
+```
+
+---
+
 ## Future Improvements
 
 - Semantic skill matching using embeddings

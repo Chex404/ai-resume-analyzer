@@ -8,6 +8,8 @@ def infer_domain(found_skills: list[str]) -> str:
     for domain, skills in DOMAIN_SKILLS.items():
         domain_scores[domain] = len(found_skills & skills)
 
+    best = max(domain_scores, key=domain_scores.get)
+
     # fallback if nothing matches
-    return max(domain_scores, key=domain_scores.get) if domain_scores else "general"
+    return best if domain_scores[best] > 0 else "general"
 
